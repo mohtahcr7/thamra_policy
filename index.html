@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سياسة الخصوصية — ثمرة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-900: #0D1B13;
+    --green-800: #1B4332;
+    --green-700: #2D6A4F;
+    --green-600: #40916C;
+    --green-200: #9FE1CB;
+    --gold:      #D4AF37;
+    --gold-light:#F0D060;
+    --gold-dim:  #A88A28;
+    --white-warm:#F5F0E8;
+    --white-mute:#C8C0B0;
+    --gray:      #8A8A7A;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--green-900);
+    color: var(--white-warm);
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    font-weight: 400;
+    line-height: 1.9;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── Geometric background pattern ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(60deg,  transparent, transparent 40px, rgba(212,175,55,.03) 40px, rgba(212,175,55,.03) 41px),
+      repeating-linear-gradient(120deg, transparent, transparent 40px, rgba(212,175,55,.03) 40px, rgba(212,175,55,.03) 41px),
+      repeating-linear-gradient(0deg,   transparent, transparent 40px, rgba(212,175,55,.02) 40px, rgba(212,175,55,.02) 41px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── Top gold bar ─── */
+  .top-bar {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+    position: relative;
+    z-index: 10;
+  }
+
+  /* ─── Header ─── */
+  header {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 70px 24px 60px;
+    border-bottom: 1px solid rgba(212,175,55,.15);
+    background: radial-gradient(ellipse at 50% 0%, rgba(45,106,79,.4) 0%, transparent 70%);
+  }
+
+  .app-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(212,175,55,.1);
+    border: 1px solid rgba(212,175,55,.3);
+    border-radius: 50px;
+    padding: 8px 20px;
+    margin-bottom: 28px;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: .5px;
+  }
+
+  .leaf-icon {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+  }
+
+  header h1 {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 900;
+    font-size: clamp(52px, 10vw, 88px);
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+    text-shadow: 0 0 60px rgba(212,175,55,.25);
+    letter-spacing: -1px;
+  }
+
+  header .subtitle {
+    font-size: 16px;
+    color: var(--white-mute);
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+
+  .date-tag {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--green-200);
+    background: rgba(159,225,203,.08);
+    border: 1px solid rgba(159,225,203,.2);
+    border-radius: 4px;
+    padding: 4px 14px;
+    letter-spacing: .5px;
+  }
+
+  /* ─── Main layout ─── */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px 100px;
+  }
+
+  /* ─── Summary cards row ─── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 52px 0 64px;
+  }
+
+  .summary-card {
+    background: rgba(27,67,50,.5);
+    border: 1px solid rgba(212,175,55,.12);
+    border-radius: 12px;
+    padding: 22px 16px;
+    text-align: center;
+    transition: border-color .3s, transform .3s;
+  }
+
+  .summary-card:hover {
+    border-color: rgba(212,175,55,.35);
+    transform: translateY(-3px);
+  }
+
+  .summary-card .icon {
+    font-size: 26px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .summary-card .label {
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .summary-card .desc {
+    font-size: 11px;
+    color: var(--white-mute);
+    line-height: 1.5;
+  }
+
+  /* ─── Sections ─── */
+  .section {
+    margin-bottom: 52px;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fadeUp .6s forwards;
+  }
+
+  .section:nth-child(1) { animation-delay: .1s; }
+  .section:nth-child(2) { animation-delay: .2s; }
+  .section:nth-child(3) { animation-delay: .3s; }
+  .section:nth-child(4) { animation-delay: .4s; }
+  .section:nth-child(5) { animation-delay: .5s; }
+  .section:nth-child(6) { animation-delay: .6s; }
+  .section:nth-child(7) { animation-delay: .7s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(212,175,55,.1);
+  }
+
+  .section-number {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(212,175,55,.12);
+    border: 1px solid rgba(212,175,55,.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white-warm);
+  }
+
+  .section p {
+    font-size: 15px;
+    color: var(--white-mute);
+    line-height: 2;
+    margin-bottom: 14px;
+  }
+
+  .section p:last-child { margin-bottom: 0; }
+
+  /* ─── Highlight box ─── */
+  .highlight {
+    background: rgba(27,67,50,.6);
+    border: 1px solid rgba(212,175,55,.2);
+    border-right: 3px solid var(--gold);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin: 16px 0;
+    font-size: 15px;
+    color: var(--white-warm);
+    line-height: 1.9;
+  }
+
+  /* ─── Feature list ─── */
+  .feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--white-mute);
+    line-height: 1.8;
+  }
+
+  .feature-list li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 10px;
+    flex-shrink: 0;
+  }
+
+  /* ─── Contact section ─── */
+  .contact-box {
+    background: linear-gradient(135deg, rgba(27,67,50,.7) 0%, rgba(45,106,79,.3) 100%);
+    border: 1px solid rgba(212,175,55,.2);
+    border-radius: 16px;
+    padding: 36px;
+    text-align: center;
+    margin-top: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(212,175,55,.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .contact-box h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .contact-box p {
+    font-size: 14px;
+    color: var(--white-mute);
+    margin-bottom: 22px;
+    line-height: 1.8;
+  }
+
+  .email-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212,175,55,.12);
+    border: 1px solid rgba(212,175,55,.35);
+    border-radius: 8px;
+    padding: 12px 24px;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background .2s, border-color .2s;
+    direction: ltr;
+  }
+
+  .email-link:hover {
+    background: rgba(212,175,55,.2);
+    border-color: var(--gold);
+  }
+
+  /* ─── Footer ─── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 32px 24px;
+    border-top: 1px solid rgba(212,175,55,.08);
+  }
+
+  .footer-name {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+
+  .footer-sub {
+    font-size: 12px;
+    color: var(--gray);
+  }
+
+  .footer-divider {
+    width: 40px;
+    height: 1px;
+    background: rgba(212,175,55,.3);
+    margin: 16px auto;
+  }
+
+  /* ─── Scrollbar ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--green-900); }
+  ::-webkit-scrollbar-thumb { background: var(--green-700); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gold-dim); }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 600px) {
+    .summary-grid { grid-template-columns: 1fr; }
+    header h1 { font-size: 56px; }
+    .contact-box { padding: 26px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<header>
+  <div class="app-badge">
+    <svg class="leaf-icon" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2C6 2 3 8 3 12c0 5.5 4.5 10 9 10 1.5-3 2-6 2-6s2.5 1 5-1c0-4-3-13-7-13z" fill="#D4AF37" opacity=".9"/>
+      <path d="M12 12v8M9 15l3-3 3 3" stroke="#1B4332" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    تطبيق ثمرة — حاسبة الزكاة الشاملة
+  </div>
+  <h1>ثمرة</h1>
+  <p class="subtitle">سياسة الخصوصية | Privacy Policy</p>
+  <span class="date-tag">آخر تحديث: يناير 2025</span>
+</header>
+
+<main>
+
+  <!-- Summary cards -->
+  <div class="summary-grid">
+    <div class="summary-card">
+      <span class="icon">🔒</span>
+      <span class="label">لا جمع للبيانات</span>
+      <span class="desc">لا نجمع أي معلومات شخصية منك</span>
+    </div>
+    <div class="summary-card">
+      <span class="icon">📵</span>
+      <span class="label">بدون إنترنت</span>
+      <span class="desc">التطبيق يعمل offline كامل</span>
+    </div>
+    <div class="summary-card">
+      <span class="icon">📱</span>
+      <span class="label">بياناتك محلية</span>
+      <span class="desc">كل شيء يُحفظ على جهازك فقط</span>
+    </div>
+  </div>
+
+  <!-- Section 1 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">١</div>
+      <h2>مقدمة</h2>
+    </div>
+    <p>
+      مرحباً بك في تطبيق <strong style="color:var(--gold)">ثمرة</strong> — حاسبة الزكاة الشاملة.
+      نحن نقدّر خصوصيتك ونأخذها على محمل الجد.
+      تصف سياسة الخصوصية هذه كيفية تعاملنا مع بياناتك عند استخدامك لتطبيقنا.
+    </p>
+    <div class="highlight">
+      الخلاصة: تطبيق ثمرة لا يجمع أي بيانات شخصية، ولا يتصل بأي خادم خارجي،
+      وجميع المعلومات تبقى على جهازك فقط.
+    </div>
+  </div>
+
+  <!-- Section 2 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">٢</div>
+      <h2>المعلومات التي نجمعها</h2>
+    </div>
+    <p>تطبيق ثمرة <strong style="color:var(--white-warm)">لا يجمع أي بيانات شخصية</strong> من مستخدميه. على وجه التحديد، لا نجمع:</p>
+    <ul class="feature-list">
+      <li>الاسم أو البريد الإلكتروني أو أي معلومات هوية</li>
+      <li>الموقع الجغرافي</li>
+      <li>بيانات الاستخدام أو الإحصاءات</li>
+      <li>معلومات الجهاز أو نظام التشغيل</li>
+      <li>أي بيانات مالية مُدخلة في التطبيق</li>
+      <li>ملفات تعريف الارتباط (Cookies) أو أي تتبع مشابه</li>
+    </ul>
+  </div>
+
+  <!-- Section 3 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">٣</div>
+      <h2>تخزين البيانات</h2>
+    </div>
+    <p>
+      جميع البيانات التي تُدخلها في التطبيق — مثل المبالغ والأوزان وأسعار الذهب —
+      تُحفظ <strong style="color:var(--white-warm)">محلياً على جهازك فقط</strong>
+      باستخدام قاعدة بيانات محلية مشفرة (Hive).
+    </p>
+    <p>
+      لا تُرسل هذه البيانات إلى أي خادم خارجي أو سحابة إلكترونية أو طرف ثالث بأي شكل من الأشكال.
+      عند حذف التطبيق من جهازك، تُحذف جميع البيانات المخزنة نهائياً.
+    </p>
+  </div>
+
+  <!-- Section 4 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">٤</div>
+      <h2>الاتصال بالإنترنت</h2>
+    </div>
+    <div class="highlight">
+      🔒 تطبيق ثمرة لا يتصل بالإنترنت بأي شكل من الأشكال.
+      يعمل التطبيق بشكل كامل في وضع عدم الاتصال (Offline).
+    </div>
+    <p>
+      لا يحتاج التطبيق إلى إذن الإنترنت ولا يطلبه.
+      لا توجد أي اتصالات بشبكة أو خوادم خارجية في أي وقت.
+    </p>
+  </div>
+
+  <!-- Section 5 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">٥</div>
+      <h2>مشاركة البيانات مع أطراف ثالثة</h2>
+    </div>
+    <p>
+      نظراً لأننا لا نجمع أي بيانات في المقام الأول،
+      فإننا <strong style="color:var(--white-warm)">لا نشارك أي بيانات</strong>
+      مع أي طرف ثالث — سواء كانوا شركات إعلانية أو شركاء تجاريين أو حكومات.
+    </p>
+    <p>
+      التطبيق لا يحتوي على إعلانات، ولا يستخدم أي مكتبات تتبع أو تحليل.
+    </p>
+  </div>
+
+  <!-- Section 6 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">٦</div>
+      <h2>الأذونات المطلوبة</h2>
+    </div>
+    <p>التطبيق يطلب الحد الأدنى من الأذونات اللازمة فقط:</p>
+    <ul class="feature-list">
+      <li><strong style="color:var(--white-warm)">التخزين المحلي:</strong> لحفظ سجل حساباتك على الجهاز</li>
+      <li><strong style="color:var(--white-warm)">المشاركة (اختياري):</strong> لمشاركة نتيجة الزكاة عبر تطبيقات أخرى إذا أردت</li>
+    </ul>
+    <p style="margin-top:14px">
+      لا يطلب التطبيق أذونات الكاميرا أو الميكروفون أو الموقع الجغرافي أو جهات الاتصال أو أي إذن حساس آخر.
+    </p>
+  </div>
+
+  <!-- Section 7 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number">٧</div>
+      <h2>التغييرات على هذه السياسة</h2>
+    </div>
+    <p>
+      قد نقوم بتحديث سياسة الخصوصية هذه من وقت لآخر.
+      سنُخطرك بأي تغييرات جوهرية عبر تحديث التطبيق.
+      يُنصح بمراجعة هذه الصفحة بشكل دوري للاطلاع على أي تغييرات.
+    </p>
+    <p>
+      استمرارك في استخدام التطبيق بعد نشر التغييرات يعني موافقتك على السياسة المحدثة.
+    </p>
+  </div>
+
+  <!-- Contact -->
+  <div class="contact-box">
+    <h3>تواصل معنا</h3>
+    <p>
+      إذا كان لديك أي أسئلة أو استفسارات حول سياسة الخصوصية أو التطبيق،
+      لا تتردد في التواصل معنا عبر البريد الإلكتروني:
+    </p>
+    <a class="email-link" href="mailto:aliramadan20087@gmail.com">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <polyline points="22,6 12,13 2,6"/>
+      </svg>
+      aliramadan20087@gmail.com
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-name">ثمرة</div>
+  <div class="footer-divider"></div>
+  <div class="footer-sub">حاسبة الزكاة الشاملة &nbsp;·&nbsp; جميع الحقوق محفوظة © 2025</div>
+</footer>
+
+</body>
+</html>
